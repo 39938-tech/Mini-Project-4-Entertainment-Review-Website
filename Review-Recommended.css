@@ -1,0 +1,96 @@
+/* Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* General Page Styling */
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    background-color: #fff8ef;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+/* Header */
+header {
+    background-color: #6b3e26;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    font-style: italic;
+    margin: 5px 0 15px;
+}
+
+/* Navigation Bar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd28a;
+    text-decoration: underline;
+}
+
+/* Base style for the star container */
+.static-stars {
+  display: inline-block;
+  font-size: 2rem;
+  font-family: sans-serif;
+  position: relative;
+  color: #ccc; /* Grey color for empty background stars */
+  user-select: none; /* Prevents text highlighting or selecting */
+}
+
+/* Create 5 empty stars as the background layout */
+.static-stars::before {
+  content: "★★★★★";
+}
+
+/* Create the golden filled stars that overlay on top */
+.static-stars::after {
+  color: #f5b301; /* Golden yellow color */
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+/* Hard-coded modifiers to control how many stars fill in */
+.stars-1::after { content: "★"; }
+.stars-2::after { content: "★★"; }
+.stars-3::after { content: "★★★"; }
+.stars-4::after { content: "★★★★"; }
+.stars-5::after { content: "★★★★★"; }
+
+/* 3.5 Star Rating modifier using a precise width percentage */
+.stars-3-5::after { 
+  content: "★★★★★"; 
+  width: 70%; /* 3.5 out of 5 stars translates to 70% width fill */
+}
+
+/* Optional spacing utility for layout */
+.review-item {
+  margin-bottom: 1.5rem;
+}

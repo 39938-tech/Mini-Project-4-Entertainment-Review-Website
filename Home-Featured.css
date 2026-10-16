@@ -1,0 +1,82 @@
+/* Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* General Page Styling */
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    background-color: #fff8ef;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+/* Header */
+header {
+    background-color: #6b3e26;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    font-style: italic;
+    margin: 5px 0 15px;
+}
+
+/* Navigation Bar */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd28a;
+    text-decoration: underline;
+}
+
+/* Container styles - targets right-to-left layout */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Hide the native radio buttons */
+.star-rating input[type="radio"] {
+  display: none;
+}
+
+/* Default state of the stars */
+.star-rating label {
+  font-size: 2.5rem;
+  color: #ccc; /* Light grey for unselected stars */
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Hover and Checked effect */
+/* Lights up the selected star and all preceding stars (visually to the left) */
+.star-rating input[type="radio"]:checked ~ label,
+.star-rating input[type="radio"]:hover ~ label,
+.star-rating label:hover ~ label {
+  color: #f5b301; /* Golden yellow */
+}
