@@ -1,3 +1,4 @@
+
 /* Scrolling */
 html {
     scroll-behavior: smooth;
@@ -6,23 +7,26 @@ html {
 /* General Page Styling */
 body {
     font-family: "Roboto", Arial, sans-serif;
-    background-color: #fff8ef;
-    color: #333333;
+    background-color: #12141F;
+    color: #F1F5F9;
     margin: 0;
     padding: 0;
     line-height: 1.6;
 }
+
 /* Header */
 header {
-    background-color: #6b3e26;
-    color: white;
+    background-color: #202438;
+    color: #F1F5F9;
     text-align: center;
     padding: 25px;
+    border-bottom: 3px solid #8B5CF6;
 }
 
 header h1 {
     margin: 0;
     font-size: 36px;
+    color: #A78BFA;
 }
 
 header p {
@@ -43,40 +47,113 @@ nav li {
 }
 
 nav a {
-    color: white;
+    color: #38BDF8;
     text-decoration: none;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #ffd28a;
+    color: #A78BFA;
     text-decoration: underline;
 }
 
-/* Container styles - targets right-to-left layout */
-.star-rating {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
+/* Featured Review Section */
+section {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #202438;
+    border: 1px solid #454B66;
+    border-radius: 10px;
 }
 
-/* Hide the native radio buttons */
-.star-rating input[type="radio"] {
-  display: none;
+/* Headings */
+h2 {
+    color: #A78BFA;
+    border-bottom: 2px solid #8B5CF6;
+    padding-bottom: 8px;
 }
 
-/* Default state of the stars */
-.star-rating label {
-  font-size: 2.5rem;
-  color: #ccc; /* Light grey for unselected stars */
-  cursor: pointer;
-  transition: color 0.2s ease;
+h3 {
+    color: #38BDF8;
 }
 
-/* Hover and Checked effect */
-/* Lights up the selected star and all preceding stars (visually to the left) */
-.star-rating input[type="radio"]:checked ~ label,
-.star-rating input[type="radio"]:hover ~ label,
-.star-rating label:hover ~ label {
-  color: #f5b301; /* Golden yellow */
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+figure {
+    margin: 20px 0;
+}
+
+figcaption {
+    color: #CBD5E1;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Permanent Star Rating */
+.static-stars {
+    display: inline-block;
+    font-size: 2rem;
+    font-family: sans-serif;
+    position: relative;
+    color: #64748B;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* Background Stars */
+.static-stars::before {
+    content: "★★★★★";
+}
+
+/* Gold Filled Stars */
+.static-stars::after {
+    content: "★★★★★";
+    color: #FBBF24;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Footer */
+footer {
+    background-color: #202438;
+    color: #CBD5E1;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    border-top: 2px solid #8B5CF6;
+}
+
+/* Horizontal Divider */
+hr {
+    border: 0;
+    border-top: 1px solid #454B66;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav li {
+        margin: 6px 8px;
+    }
+
+    section {
+        margin: 20px 12px;
+        padding: 15px;
+    }
 }

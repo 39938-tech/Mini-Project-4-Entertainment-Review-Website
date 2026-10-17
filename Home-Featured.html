@@ -1,148 +1,16 @@
 <!--
-PROJECT BRIEF
-Goal:
-Create a multi-page Entertainment Review Website that allows users to explore
-and read reviews for movies, TV shows, games, or other forms of entertainment.
-You will practice building a structured website using HTML and CSS while
-creating reusable layouts, review cards, navigation, and a consistent visual
-design.
-SKILLS LEARNED
-● Creating a multi-page website
-● Structuring content with semantic HTML
-● Using Flexbox or CSS Grid for layouts
-● Creating reusable CSS classes
-● Designing card-based layouts
-● Formatting and sizing images
-● Creating navigation between sections
-● Applying a consistent color scheme and typography
-● Using basic media queries for responsive design
-
-Entertainment Review Website MINI-PROJECT
-#04
-
-OCVTS COMPUTER SCIENCE
-PROJECT REQUIREMENTS
-Your Entertainment Review Website must include the following sections:
-HOME
-Include:
-● Website name or logo
-● Navigation bar
-● Introduction or welcome message
-● Brief description of your website
-● Featured entertainment content
-
-FEATURED REVIEW
-Highlight one movie, TV show, or game as your main review.
-Include:
-● Cover image or poster
-● Title
-● Genre
-● Rating
-● Short review or summary
-● Recommendation or final opinion
-REVIEWS
-Create a section containing multiple entertainment reviews.
-You must include at least 3 review cards.
-Each review card must include:
-● Cover image or poster
-● Title
-● Genre
-● Rating using ⭐ or a numerical score
-● Short review or summary
-Your reviews may focus on:
-● Movies
-● TV Shows
-● Video Games
-● Anime
-● Music
-● Books
-
-Entertainment Review Website MINI-PROJECT
-#04
-
-OCVTS COMPUTER SCIENCE
-You may choose one category or combine multiple categories.
-
-TOP PICKS / RECOMMENDATIONS
-Create a section highlighting your favorite or recommended entertainment.
-Examples:
-● Top 5 Movies
-● Best TV Shows
-● Favorite Games
-● Must-Watch Anime
-● Recommended Albums
-Include a title and brief reason for each recommendation.
-ABOUT THE REVIEWER
-Introduce yourself as the creator of the website.
-Include:
-● Your name or reviewer name
-● Short biography
-● Favorite entertainment categories
-● Your interests or reviewing style
-● Optional profile image
-CONTACT
-Include a way for visitors to contact or connect with you.
-Examples:
-● Email
-● Social media links
-● Professional links
-● Contact form
-CSS REQUIREMENTS
-Your website MUST demonstrate the following:
-
-Entertainment Review Website MINI-PROJECT
-#04
-
-OCVTS COMPUTER SCIENCE
-Layout
-Use either one of the following for at least one major section of your
-website.
-● Flexbox, or
-● CSS Grid
-Responsive Design
-Include at least one media query that adjusts your website for smaller
-screens.
-Design System
-Create a consistent visual design using:
-● A consistent color scheme
-● Consistent typography
-● Consistent spacing
-● Reusable CSS classes
-Review Cards
-Style your review cards so that they have a consistent appearance.
-Consider styling:
-● Images
-● Borders
-● Padding
-● Spacing
-● Ratings
-● Buttons or links
-----------------------------------------------------------
-
----------- TOP PICKS ----------
-* Minecraft
-* Super Mario Galaxy
-* Helldivers II
-
----------- WHAT TO REVIEW (Video Games) ----------
-* Rivals of Aether
-* Undertale
-* Super Smash Bros. Ultimate
-* Rocket League
-* R.E.P.O.  (FEATURED)
-
-
----------- COLOR PALETTE ----------
-• The Dark Cyber / Tech Vibe (Modern & Sleek):
-	• Primary (60%): Deep Onyx (#0f0f0f or #121212) for background canvases.
-	• Secondary (30%): Slate Gray or Prussian Blue (#1F2B2D / #232B33) for cards, sidebars, and containers.
-	• Accent (10%): Laser Magenta, Electric Cyan, or Neon Green for links, call-to-actions, and score badges.
+NAME: Brody Goncalves
+DATE DUE: 10 / 18 / 2026
+VERSION: v1
+SOURCES USED: Google Searching, ChatGPT (Helped with refining the text and CSS help)
+COMMENTS: This is a website to look over some of my reviewed video games, as well as a section about me and to contact me
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Entertainment Review Website - Home / Featured Review</title>
 
     <link rel="icon" type="image/png" href="images/gaming_favicon.png">
@@ -150,79 +18,61 @@ Consider styling:
 </head>
 
 <body>
+    <!-- Header -->
     <header>
         <h1>Entertainment Review - Home / Featured Page</h1>
+
         <p>Welcome to the Entertainment Review! This review today will go over video games!</p>
 
+        <!-- Navigation -->
         <nav>
             <ul>
                 <li><a href="Home-Featured.html">Home / Featured Review</a></li>
-                <li><a href="Review-Recomended.html">Review / Top Picks</a></li>
+                <li><a href="Review-Recommended.html">Review / Top Picks</a></li>
                 <li><a href="About.html">About</a></li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- Featured Review -->
     <section>
         <h2>Featured Review</h2>
 
         <h3>R.E.P.O.</h3>
+
         <figure>
-            <img src="images/repo.jpg" alt="R.E.P.O. poster image" width="400" height="250">
+            <img
+                src="images/repo.jpg"
+                alt="R.E.P.O. video game poster"
+                width="400"
+                height="250"
+            >
             <figcaption>R.E.P.O. poster image</figcaption>
         </figure>
 
-        <!-- Start of Star Rating -->
-        <div class="star-rating">
-            <input type="radio" id="star5" name="rating" value="5" />
-            <label for="star5" title="5 stars">★</label>
-            
-            <input type="radio" id="star4" name="rating" value="4" />
-            <label for="star4" title="4 stars">★</label>
-            
-            <input type="radio" id="star3" name="rating" value="3" />
-            <label for="star3" title="3 stars">★</label>
-            
-            <input type="radio" id="star2" name="rating" value="2" />
-            <label for="star2" title="2 stars">★</label>
-            
-            <input type="radio" id="star1" name="rating" value="1" />
-            <label for="star1" title="1 star">★</label>
-        </div>
-        <script>
-            // 1. Load any previously saved rating when the page opens
-            const savedRating = localStorage.getItem('userRating');
-            if (savedRating) {
-            const inputToCheck = document.getElementById(`star${savedRating}`);
-            if (inputToCheck) {
-                inputToCheck.checked = true;
-            }
-            }
+        <!-- Permanent 5-Star Rating -->
+        <div
+            class="static-stars stars-5"
+            aria-label="Rating: 5 out of 5 stars"
+            role="img"
+        ></div>
 
-            // 2. Listen for changes and automatically save the new rating
-            const ratingInputs = document.querySelectorAll('.star-rating input[name="rating"]');
-            ratingInputs.forEach(input => {
-            input.addEventListener('change', (event) => {
-                const selectedValue = event.target.value;
-                localStorage.setItem('userRating', selectedValue);
-                console.log(`Rating saved: ${selectedValue} stars`);
-            });
-            });
-        </script>
-        <!-- End of Star Rating -->
-        <p>R.E.P.O. is an amzing game to play eith friends! 
-            With the game's proximity chat, along with the spooky monsters you encounter, 
-            making it to the end of the level by collecting items is a blast!
+        <!-- Review Description -->
+        <p>
+            R.E.P.O. is an amazing game to play with friends!
+            With the game's proximity chat, along with the spooky
+            monsters you encounter, making it to the end of the
+            level by collecting items is a blast!
             Would definitely recommend!
         </p>
     </section>
 
     <hr>
 
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Entertainment Review. All rights reserved.</p>
     </footer>
-
 </body>
 </html>
